@@ -100,6 +100,8 @@ Luego presiona <b>Ctrl + P</b> y elige <b>"Guardar como PDF"</b> o tu impresora.
     <tr><td>Compañeros</td><td>Soldado, médica, francotirador, escopetera y el perro Max; reciben órdenes (seguir, quedarse, atacar)</td></tr>
     <tr><td>Sonido</td><td>Música dinámica, disparos de cada arma, recarga, daño, gruñidos, gritos, ladridos, lluvia, truenos y explosiones (generados por código)</td></tr>
     <tr><td>Opciones</td><td>Volumen de música y efectos, dificultad (fácil, normal, difícil), autoapuntado, vibración y sensibilidad del joystick</td></tr>
+    <tr><td>Novedades 4.0</td><td>Autos y motos, granadas de fuego/hielo/humo, drones, cuervos infectados, zombis dorados, cajas que se rompen, interruptores de luz, rejas con palanca, trampas eléctricas y de fuego, eventos sorpresa, refugio con mejoras, mascotas, trajes con habilidades, bestiario y créditos</td></tr>
+    <tr><td>Jefes</td><td>Más resistentes, con intro (rugido y golpe crítico), golpe al suelo, salto, onda de ácido y fase de furia. Al vencerlos tienes 25 segundos para recoger su botín</td></tr>
     <tr><td>Tecnología</td><td>HTML5 + JavaScript (se ejecuta en el navegador)</td></tr>
     <tr><td>Clasificación sugerida</td><td>Adolescentes (violencia de fantasía)</td></tr>
   </table>
@@ -132,6 +134,7 @@ Luego presiona <b>Ctrl + P</b> y elige <b>"Guardar como PDF"</b> o tu impresora.
     ├── datos.js        ← armas, zombis, jefes, niveles y logros (no borrar)
     ├── audio.js        ← música y efectos de sonido (no borrar)
     ├── game.js         ← lógica del juego (no borrar)
+    ├── dibujo.js       ← dibujo de zombis, jefes y pantalla (no borrar)
     ├── ui.js           ← menús, tienda y controles (no borrar)
     ├── manifest.json   ← datos de la app para instalarla en el celular (PWA)
     ├── sw.js           ← permite jugar sin Internet
@@ -196,6 +199,8 @@ Luego presiona <b>Ctrl + P</b> y elige <b>"Guardar como PDF"</b> o tu impresora.
     <tr><td><code>V</code> o clic derecho · <code>G</code></td><td>Machete · Lanzar granada</td></tr>
     <tr><td><code>C</code> · <code>X</code> · <code>Z</code></td><td>Colocar torreta · mina · barricada</td></tr>
     <tr><td><code>O</code></td><td>Dar orden a los compañeros (síganme / quietos / ataquen)</td></tr>
+    <tr><td><code>F</code> · <code>H</code></td><td>Subir/bajar del vehículo · Curar o revivir a un compañero (usa botiquín)</td></tr>
+    <tr><td><code>B</code> · <code>Enter</code></td><td>Cambiar tipo de granada · Terminar el nivel después del jefe</td></tr>
     <tr><td><code>Shift</code></td><td>Activar / desactivar correr. Si se acaba la energía vuelves a caminar; presiona Shift otra vez para correr</td></tr>
     <tr><td><code>Q</code> · <code>E</code></td><td>Usar botiquín · Usar adrenalina</td></tr>
     <tr><td><code>P</code> o <code>Esc</code></td><td>Pausa</td></tr>
@@ -209,6 +214,7 @@ Luego presiona <b>Ctrl + P</b> y elige <b>"Guardar como PDF"</b> o tu impresora.
     <tr><td>Botón CORRER</td><td>Activa / desactiva correr</td></tr>
     <tr><td>Botones 🩹 ⚡ 💣</td><td>Botiquín, adrenalina y granada</td></tr>
     <tr><td>Botones 🔪 · 🛠 / ⟳ · 📢</td><td>Machete · Colocar trampa / elegir cuál · Orden a compañeros</td></tr>
+    <tr><td>Botones 🚗 · ➕ · LISTO</td><td>Vehículo · Curar compañero · Terminar después del jefe</td></tr>
     <tr><td>Mitad derecha / botón FUEGO</td><td>Disparar (arrastra el dedo para apuntar a mano)</td></tr>
     <tr><td>Botón R</td><td>Recargar</td></tr>
     <tr><td>Botón ⇄</td><td>Cambiar de arma</td></tr>

@@ -28,38 +28,39 @@ const ZTYPES = {
   bomber: { name: 'Explosivo', hp: 50, speed: 92, dmg: 0, r: 17, body: '#a05a2a', head: '#c8783a', arm: '#804820', score: 20, coins: 8, cd: 1, bomber: true },
   screamer: { name: 'Gritón', hp: 70, speed: 64, dmg: 9, r: 14, body: '#6a5a7a', head: '#9a8aaa', arm: '#54486a', score: 25, coins: 12, cd: .8, abil: ['scream'], ranged: true },
   armored: { name: 'Blindado', hp: 140, speed: 62, dmg: 14, r: 17, body: '#3a4a5a', head: '#7a8a9a', arm: '#2a3a4a', score: 30, coins: 15, cd: .9, armored: true },
+  crow: { name: 'Cuervo infectado', hp: 22, speed: 175, dmg: 5, r: 9, body: '#1a1a1e', head: '#2a2a30', arm: '#111', score: 8, coins: 3, cd: .7, fly: true },
 };
 
 /* ---------- jefes ---------- */
 const BOSSES = {
-  carnicero: { name: 'El Carnicero', r: 40, body: '#6b2a2a', head: '#8f4040', arm: '#552020', speed: 70, dmg: 30, hp: 1300, abil: ['charge'] },
-  enfermera: { name: 'La Enfermera', r: 38, body: '#c8c8b0', head: '#e4e4d4', arm: '#a8a890', speed: 66, dmg: 26, hp: 1500, abil: ['spit', 'summon'] },
-  alfa: { name: 'Alfa Rabioso', r: 32, dog: true, body: '#3e3024', head: '#5a4632', arm: '#2e2418', speed: 125, dmg: 22, hp: 1400, abil: ['summonDogs', 'charge'] },
-  guardia: { name: 'El Guardia', r: 40, body: '#2a3a5a', head: '#8a9aaa', arm: '#1a2a4a', speed: 64, dmg: 30, hp: 1800, abil: ['charge'], armored: true },
-  experimento: { name: 'Experimento X-13', r: 40, body: '#5a7a20', head: '#8aaa30', arm: '#4a6a18', speed: 55, dmg: 28, hp: 1900, abil: ['spit', 'summon'] },
-  conductor: { name: 'El Conductor', r: 40, body: '#4a3a2a', head: '#6a5a4a', arm: '#3a2a1a', speed: 82, dmg: 32, hp: 2100, abil: ['charge', 'summon'] },
-  sargento: { name: 'Sargento Podrido', r: 42, body: '#3f4a2a', head: '#5f6a40', arm: '#2f3a1f', speed: 65, dmg: 32, hp: 2300, abil: ['charge', 'spit'] },
-  piloto: { name: 'El Piloto', r: 42, body: '#2a4a6a', head: '#c8b08a', arm: '#1a3a5a', speed: 70, dmg: 32, hp: 2500, abil: ['spit', 'summonDogs', 'charge'] },
-  sepulturero: { name: 'El Sepulturero', r: 40, body: '#3a3a44', head: '#5a5a66', arm: '#2a2a33', speed: 75, dmg: 30, hp: 2600, abil: ['summon', 'charge', 'scream'] },
-  rey: { name: 'Rey Zombi', r: 46, body: '#5a2a66', head: '#7f3f8f', arm: '#46204f', speed: 62, dmg: 35, hp: 3400, abil: ['summon', 'spit', 'charge'], crown: true },
+  carnicero: { name: 'El Carnicero', r: 40, body: '#5a1e1e', head: '#7a3434', arm: '#4a1616', speed: 72, dmg: 32, hp: 2400, abil: ['charge', 'slam', 'leap'], prop: 'cleaver', voice: .9 },
+  enfermera: { name: 'La Enfermera', r: 38, body: '#a8a890', head: '#c8c4b0', arm: '#8a8a74', speed: 68, dmg: 28, hp: 2700, abil: ['spit', 'summon', 'nova', 'scream'], prop: 'nurse', voice: 1.5 },
+  alfa: { name: 'Alfa Rabioso', r: 34, dog: true, body: '#2e2418', head: '#4a3826', arm: '#20180e', speed: 130, dmg: 24, hp: 2500, abil: ['summonDogs', 'charge', 'leap'], prop: 'spikes', voice: 1.2 },
+  guardia: { name: 'El Guardia', r: 40, body: '#1e2a44', head: '#7a8a9a', arm: '#141e34', speed: 66, dmg: 32, hp: 3100, abil: ['charge', 'slam', 'nova'], armored: true, prop: 'shield', voice: .8 },
+  experimento: { name: 'Experimento X-13', r: 42, body: '#4a6a18', head: '#7a9a28', arm: '#3a5a10', speed: 58, dmg: 30, hp: 3300, abil: ['spit', 'summon', 'nova', 'leap'], prop: 'tubes', voice: 1.1 },
+  conductor: { name: 'El Conductor', r: 40, body: '#3a2a1a', head: '#5a4a3a', arm: '#2a1a0a', speed: 86, dmg: 34, hp: 3500, abil: ['charge', 'summon', 'slam'], prop: 'cap', voice: .85 },
+  sargento: { name: 'Sargento Podrido', r: 42, body: '#2f3a1a', head: '#4f5a30', arm: '#1f2a10', speed: 68, dmg: 34, hp: 3800, abil: ['charge', 'spit', 'slam', 'nova'], prop: 'helmet', voice: .75 },
+  piloto: { name: 'El Piloto', r: 42, body: '#1a3a5a', head: '#a8906a', arm: '#0a2a4a', speed: 74, dmg: 34, hp: 4000, abil: ['spit', 'summonDogs', 'charge', 'leap'], prop: 'goggles', voice: 1 },
+  sepulturero: { name: 'El Sepulturero', r: 42, body: '#2a2a34', head: '#4a4a56', arm: '#1a1a24', speed: 78, dmg: 32, hp: 4300, abil: ['summon', 'charge', 'scream', 'slam'], prop: 'shovel', voice: .7 },
+  rey: { name: 'Rey Zombi', r: 48, body: '#4a1a56', head: '#6f2f7f', arm: '#3a103f', speed: 64, dmg: 38, hp: 5600, abil: ['summon', 'spit', 'charge', 'slam', 'leap', 'nova'], crown: true, prop: 'cape', voice: .6 },
 };
 
 /* ---------- niveles: misión 'kill' (eliminar), 'rescue' (rescatar) o 'defend' (defender el generador) ---------- */
 const M = (o) => Object.assign({ mission: 'kill', goal: 30, maxAlive: 14, rate: 1.1, weather: null, daynight: false }, o);
 const LEVELS = [
   M({ map: 'ciudad', seed: 11, goal: 20, maxAlive: 8, rate: 1.6, mix: { normal: 1 }, title: 'Primer contacto', boss: 'carnicero' }),
-  M({ map: 'ciudad', seed: 12, mission: 'rescue', rescue: 3, maxAlive: 11, rate: 1.2, mix: { normal: .55, runner: .25, dog: .12, bomber: .08 }, title: 'Calles infestadas', boss: 'carnicero', weather: 'rain' }),
+  M({ map: 'ciudad', seed: 12, mission: 'rescue', rescue: 3, maxAlive: 11, rate: 1.2, mix: { normal: .5, runner: .25, dog: .12, bomber: .08, crow: .05 }, title: 'Calles infestadas', boss: 'carnicero', weather: 'rain' }),
   M({ map: 'hospital', seed: 61, goal: 35, maxAlive: 13, rate: 1.1, mix: { normal: .45, runner: .25, spitter: .1, bomber: .1, armored: .1 }, title: 'Hospital San Judas', boss: 'enfermera' }),
-  M({ map: 'bosque', seed: 21, goal: 35, maxAlive: 14, rate: 1.1, mix: { normal: .4, runner: .2, dog: .3, bomber: .1 }, title: 'Entre los árboles', boss: 'alfa', weather: 'fog', daynight: true }),
-  M({ map: 'bosque', seed: 22, mission: 'defend', defend: 90, maxAlive: 15, rate: 1.0, mix: { normal: .35, runner: .2, dog: .2, tank: .08, spitter: .07, screamer: .1 }, title: 'La cabaña perdida', boss: 'alfa', weather: 'storm' }),
+  M({ map: 'bosque', seed: 21, goal: 35, maxAlive: 14, rate: 1.1, mix: { normal: .35, runner: .2, dog: .25, bomber: .1, crow: .1 }, title: 'Entre los árboles', boss: 'alfa', weather: 'fog', daynight: true }),
+  M({ map: 'bosque', seed: 22, mission: 'defend', defend: 90, maxAlive: 15, rate: 1.0, mix: { normal: .35, runner: .2, dog: .2, tank: .08, spitter: .07, screamer: .1, crow: .1 }, title: 'La cabaña perdida', boss: 'alfa', weather: 'storm' }),
   M({ map: 'mall', seed: 71, goal: 45, maxAlive: 17, rate: .9, mix: { normal: .35, runner: .25, armored: .15, bomber: .1, screamer: .1, dog: .05 }, title: 'Centro comercial', boss: 'guardia' }),
   M({ map: 'laboratorio', seed: 31, goal: 45, maxAlive: 18, rate: .9, mix: { normal: .35, runner: .2, spitter: .2, tank: .1, bomber: .1, armored: .05 }, title: 'Paciente cero', boss: 'experimento' }),
   M({ map: 'laboratorio', seed: 32, mission: 'rescue', rescue: 4, maxAlive: 18, rate: .85, mix: { normal: .3, runner: .25, spitter: .15, tank: .1, screamer: .1, armored: .1 }, title: 'Fuga del laboratorio', boss: 'experimento' }),
   M({ map: 'metro', seed: 81, goal: 55, maxAlive: 20, rate: .8, mix: { normal: .3, runner: .25, dog: .15, bomber: .1, tank: .1, armored: .1 }, title: 'Túneles del metro', boss: 'conductor' }),
   M({ map: 'base', seed: 51, mission: 'defend', defend: 110, maxAlive: 21, rate: .75, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, armored: .1, bomber: .1 }, title: 'Última defensa', boss: 'sargento', weather: 'rain', daynight: true }),
-  M({ map: 'aeropuerto', seed: 91, goal: 60, maxAlive: 22, rate: .7, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, armored: .1, screamer: .1 }, title: 'Aeropuerto', boss: 'piloto', weather: 'storm', daynight: true }),
-  M({ map: 'cementerio', seed: 41, goal: 60, maxAlive: 24, rate: .7, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, bomber: .1, screamer: .1 }, title: 'Noche de difuntos', boss: 'sepulturero', weather: 'fog' }),
-  M({ map: 'cementerio', seed: 42, goal: 40, maxAlive: 22, rate: .75, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, armored: .1, bomber: .1 }, title: 'El Rey Zombi', boss: 'rey', final: true, escape: true, weather: 'storm' }),
+  M({ map: 'aeropuerto', seed: 91, goal: 60, maxAlive: 22, rate: .7, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, armored: .1, screamer: .1, crow: .1 }, title: 'Aeropuerto', boss: 'piloto', weather: 'storm', daynight: true }),
+  M({ map: 'cementerio', seed: 41, goal: 60, maxAlive: 24, rate: .7, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, bomber: .1, screamer: .1, crow: .12 }, title: 'Noche de difuntos', boss: 'sepulturero', weather: 'fog' }),
+  M({ map: 'cementerio', seed: 42, goal: 40, maxAlive: 22, rate: .75, mix: { normal: .25, runner: .2, dog: .15, spitter: .1, tank: .1, armored: .1, bomber: .1, crow: .1 }, title: 'El Rey Zombi', boss: 'rey', final: true, escape: true, weather: 'storm' }),
 ];
 const STORY = [
   'Día 1. Un virus desconocido convirtió a la ciudad en un infierno. La radio repite lo mismo: "Busquen refugio". Tú tienes otros planes.',
@@ -108,7 +109,14 @@ const SHOP_GEAR = [
   { id: 'turrets', name: 'Torreta automática (C)', desc: 'Dispara sola a los zombis durante 60 s.', price: () => 180, can: () => save.turrets < 5, buy: () => save.turrets++, info: () => `Tienes ${save.turrets}` },
   { id: 'mines', name: 'Mina terrestre (X)', desc: 'Explota cuando un zombi la pisa.', price: () => 70, can: () => save.mines < 9, buy: () => save.mines++, info: () => `Tienes ${save.mines}` },
   { id: 'barricades', name: 'Barricada (Z)', desc: 'Costales que bloquean el paso de los zombis.', price: () => 60, can: () => save.barricades < 9, buy: () => save.barricades++, info: () => `Tienes ${save.barricades}` },
+  { id: 'gFire', name: 'Granada de fuego 🔥', desc: 'Deja el suelo en llamas 6 segundos.', price: () => 70, can: () => save.gFire < 9, buy: () => save.gFire++, info: () => `Tienes ${save.gFire}` },
+  { id: 'gIce', name: 'Granada de hielo ❄', desc: 'Congela a los zombis cercanos 4 segundos.', price: () => 80, can: () => save.gIce < 9, buy: () => save.gIce++, info: () => `Tienes ${save.gIce}` },
+  { id: 'gSmoke', name: 'Granada de humo 💨', desc: 'Si estás dentro del humo, los zombis no te ven.', price: () => 60, can: () => save.gSmoke < 9, buy: () => save.gSmoke++, info: () => `Tienes ${save.gSmoke}` },
+  { id: 'drones', name: 'Dron de apoyo 🛸', desc: 'Vuela a tu lado y dispara solo. Máximo 2.', price: () => 700 + save.drones * 400, can: () => save.drones < 2, buy: () => save.drones++, info: () => `${save.drones}/2` },
 ];
+const GRENADES = ['grenades', 'gFire', 'gIce', 'gSmoke'];
+const GRENADE_ICON = { grenades: '💣', gFire: '🔥', gIce: '❄', gSmoke: '💨' };
+const GRENADE_NAME = { grenades: 'Granada', gFire: 'Granada de fuego', gIce: 'Granada de hielo', gSmoke: 'Granada de humo' };
 const GADGETS = ['turrets', 'mines', 'barricades'];
 const GADGET_ICON = { turrets: '🗼', mines: '💥', barricades: '🧱' };
 const GADGET_NAME = { turrets: 'Torreta', mines: 'Mina', barricades: 'Barricada' };
@@ -154,6 +162,8 @@ try { unlocked = parseInt(localStorage.getItem('zonaMuerta_nivel') || '0', 10) |
 const save = {
   coins: 0, owned: [0], armorTier: 0, hpUp: 0, medkit: 1, adren: 1, grenades: 2, turrets: 0, mines: 0, barricades: 0,
   team: [], dog: false, upg: {}, skin: 'azul', skins: ['azul'], xp: 0, xpLevel: 1, skillPts: 0, skills: {},
+  gFire: 1, gIce: 1, gSmoke: 1, drones: 0, pets: { cat: false, owl: false }, suit: 'normal', suits: ['normal'],
+  refuge: { armeria: 0, enfermeria: 0, taller: 0, radio: 0, cuartel: 0 }, seen: {},
   stats: { kills: 0, bosses: 0, king: 0, melee: 0, dogs: 0, coinsTotal: 0, rescued: 0, chests: 0, bestWave: 0 },
   ach: {}, records: [], stars: {},
 };
@@ -161,6 +171,9 @@ try {
   const s = JSON.parse(localStorage.getItem('zonaMuerta_save') || '{}');
   if (typeof s.allies === 'number') { s.team = Array(Math.min(2, s.allies)).fill('soldado'); delete s.allies; } // partidas viejas
   Object.assign(save, s); save.stats = Object.assign({ kills: 0, bosses: 0, king: 0, melee: 0, dogs: 0, coinsTotal: 0, rescued: 0, chests: 0, bestWave: 0 }, s.stats || {});
+  save.pets = Object.assign({ cat: false, owl: false }, s.pets || {});
+  save.refuge = Object.assign({ armeria: 0, enfermeria: 0, taller: 0, radio: 0, cuartel: 0 }, s.refuge || {});
+  save.seen = s.seen || {}; if (!save.suits.includes('normal')) save.suits.unshift('normal');
 } catch (e) { }
 function persist() { try { localStorage.setItem('zonaMuerta_save', JSON.stringify(save)); } catch (e) { } }
 function saveProgress() { try { localStorage.setItem('zonaMuerta_nivel', String(unlocked)); } catch (e) { } persist(); }
@@ -182,8 +195,59 @@ function saveSettings() { try { localStorage.setItem('zonaMuerta_settings', JSON
 function ownedWeapon(i) { return save.owned.includes(i); }
 function skill(id) { return save.skills[id] || 0; }
 function upg(wi) { return save.upg[wi] || [0, 0, 0]; }
-function wDmg(wi) { return WEAPONS[wi].dmg * (1 + .15 * upg(wi)[0]); }
+function wDmg(wi) { return WEAPONS[wi].dmg * (1 + .15 * upg(wi)[0]) * (1 + .08 * save.refuge.armeria); }
 function wMag(wi) { return Math.round(WEAPONS[wi].mag * (1 + .2 * upg(wi)[1])); }
 function wReload(wi) { return WEAPONS[wi].reload * (1 - .12 * upg(wi)[2]) * (1 - .08 * skill('recarga')); }
 function upgPrice(wi, k) { return Math.round(120 + upg(wi)[k] * 110 + WEAPONS[wi].price * .15); }
 function skinColor() { const s = SKINS.find(k => k.id === save.skin); return s ? s.color : '#2f5d8a'; }
+
+/* ---------- trajes con habilidades ---------- */
+const SUITS = [
+  { id: 'normal', name: 'Ropa normal', desc: 'Sin habilidades especiales.', price: 0 },
+  { id: 'bombero', name: 'Bombero', desc: 'Inmune al fuego. El ácido te hace la mitad de daño.', price: 400, color: '#b83a1a', hat: '#e8c020' },
+  { id: 'militar', name: 'Militar', desc: '+50 de armadura y 10% menos daño.', price: 450, color: '#4a5a2a', hat: '#3a4a1a' },
+  { id: 'ninja', name: 'Ninja', desc: '15% más rápido, machete doble y correr gasta menos.', price: 450, color: '#18181c', hat: '#c02020' },
+  { id: 'paramedico', name: 'Paramédico', desc: 'Te curas solo poco a poco y curas el doble a compañeros.', price: 400, color: '#e8e8e8', hat: '#d02020' },
+];
+function suit() { return save.suit || 'normal'; }
+
+/* ---------- mascotas ---------- */
+const PETS = {
+  cat: { name: 'Luna', icon: '🐈', price: 450, desc: 'Gata que encuentra llaves y cofres, y te las trae si están cerca.' },
+  owl: { name: 'Búho', icon: '🦉', price: 500, desc: 'Te avisa de zombis que vienen fuera de la pantalla y de los zombis dorados.' },
+};
+
+/* ---------- refugio (mejoras permanentes entre niveles) ---------- */
+const REFUGE = [
+  { id: 'armeria', name: 'Armería', icon: '🔫', max: 3, desc: '+8% de daño con todas las armas y más munición de reserva.' },
+  { id: 'enfermeria', name: 'Enfermería', icon: '🏥', max: 3, desc: 'Empiezas cada nivel con más botiquines y te regeneras poco a poco.' },
+  { id: 'taller', name: 'Taller', icon: '🔧', max: 3, desc: 'Vehículos más resistentes con más gasolina, torretas y drones más fuertes.' },
+  { id: 'cuartel', name: 'Cuartel', icon: '⛺', max: 3, desc: 'Tus compañeros tienen +25% de vida por nivel.' },
+  { id: 'radio', name: 'Radio', icon: '📻', max: 2, desc: 'Más lanzamientos de suministros durante los niveles.' },
+];
+function refugePrice(id) { return [300, 650, 1100][save.refuge[id]] || 0; }
+
+/* ---------- dificultad que crece con tu equipo ---------- */
+function threat() {
+  let up = 0; for (const k in save.upg) up += save.upg[k].reduce((a, b) => a + b, 0);
+  let rf = 0; for (const k in save.refuge) rf += save.refuge[k];
+  const pets = (save.dog ? 1 : 0) + (save.pets.cat ? 1 : 0) + (save.pets.owl ? 1 : 0);
+  return Math.min(2.3, 1 + .1 * save.team.length + .04 * pets + .08 * save.drones + .012 * up + .03 * save.armorTier + .025 * rf + (suit() !== 'normal' ? .04 : 0));
+}
+
+/* ---------- bestiario ---------- */
+const BESTIARY = {
+  normal: 'El infectado más común. Lento, pero en grupo es peligroso.',
+  runner: 'Corre muy rápido. Ataca primero, piensa después.',
+  tank: 'Enorme y resistente. Se prepara brillando en rojo y te embiste.',
+  spitter: 'Te lanza vómito ácido que deja charcos y te hace más lento.',
+  dog: 'Perros infectados que atacan en manada y saltan sobre ti.',
+  bomber: 'Lleno de gas. Se infla y explota cuando está cerca. ¡Dispárale de lejos!',
+  screamer: 'Su grito llama a más zombis y los enfurece.',
+  armored: 'Lleva casco y chaleco: las balas normales casi no le hacen daño. Usa el francotirador o explosivos.',
+  crow: 'Cuervos infectados que vuelan sobre las paredes y atacan en bandada.',
+  golden: 'Zombi dorado muy resistente y raro. Suelta muchísimo botín.',
+};
+
+/* ---------- créditos ---------- */
+const CREATOR = 'Tu nombre aquí';

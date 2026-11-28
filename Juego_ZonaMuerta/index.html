@@ -75,6 +75,11 @@
   .bigstars { font-size: 46px; color: #ffd34d; letter-spacing: 6px; text-shadow: 0 0 12px rgba(255,200,0,.5); }
   .grid .st { color: #ffd34d; font-size: 14px; letter-spacing: 2px; }
   p.story { font-size: 18px; color: #e8e8d8; font-style: italic; max-width: 600px; margin: 14px auto; }
+  .credits { height: 52vh; overflow: hidden; position: relative; mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+  .credits .roll { animation: roll 22s linear infinite; padding-top: 52vh; }
+  @keyframes roll { to { transform: translateY(-100%); } }
+  .cr-t { color: #9bd14b; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin: 22px 0 2px; font-size: 13px; }
+  .cr-n { color: #fff; font-size: 22px; margin: 0; }
   .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; border: 1px solid #fff; }
   /* pantallas bajitas (celular en horizontal) */
   @media (max-height: 520px) {
@@ -100,6 +105,7 @@
 <script src="datos.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>
+<script src="dibujo.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

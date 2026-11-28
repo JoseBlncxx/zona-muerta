@@ -24,6 +24,13 @@ No necesitas instalar nada ni tener Internet para jugar.
 - **Progreso**: tienda con mejoras y skins, experiencia y habilidades, 20 logros, estrellas y récords
 - **Compañeros** con clases (soldado, médica, francotirador, escopetera) y el perro Max, con órdenes
 - **Música dinámica** y menú de opciones
+- **Vehículos**: auto y moto para atropellar zombis (con gasolina limitada)
+- **Granadas especiales** (fuego, hielo y humo), **drones** de apoyo y **trajes** con habilidades
+- **Cuervos infectados**, **zombis dorados** y jefes con **golpe al suelo, salto y onda de ácido**
+- **Cada zombi suena distinto** y cada jefe tiene su propio rugido e intro
+- **Eventos sorpresa** (suministros desde un avión y hordas), **interruptores de luz**, **rejas con palanca** y **trampas** del mapa
+- **Refugio** con mejoras, **mascotas** (gata Luna y búho), **bestiario** y **créditos**
+- Tiempo para **recoger el botín** del jefe y **dificultad que sube** con tu equipo
 - **Autoapuntado**, controles táctiles y sonidos generados por código
 
 ## ⌨️ Controles (PC)
@@ -37,12 +44,14 @@ No necesitas instalar nada ni tener Internet para jugar.
 | V · G | Machete · Granada |
 | C · X · Z | Torreta · Mina · Barricada |
 | O | Órdenes a compañeros |
+| F · H | Vehículo · Curar o revivir compañero |
+| B · Enter | Tipo de granada · Terminar después del jefe |
 | Q · E | Botiquín · Adrenalina |
 | T · M · P | Autoapuntado · Silenciar · Pausa |
 
 ## 📁 Contenido
 ```
-Juego_ZonaMuerta/   El juego (index.html + core, mapas, datos, audio, game, ui .js + PWA)
+Juego_ZonaMuerta/   El juego (index.html + core, mapas, datos, audio, game, dibujo, ui .js + PWA)
 Portafolio/         Instrucciones de descarga y diseño de empaque
 ZonaMuerta.zip      El juego comprimido para descargar
 ```

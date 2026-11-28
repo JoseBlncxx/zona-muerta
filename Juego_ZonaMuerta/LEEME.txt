@@ -1,5 +1,5 @@
 =============================================
-          ZONA MUERTA  -  Versión 3.0
+          ZONA MUERTA  -  Versión 4.0
    Juego de zombis con vista desde arriba
 =============================================
 
@@ -24,6 +24,8 @@ CONTROLES (PC)
   Q / E ............... Botiquín / Adrenalina
   C / X / Z ........... Torreta / Mina / Barricada
   O ................... Orden a compañeros
+  F / H ............... Vehículo / Curar o revivir compañero
+  B / Enter ........... Tipo de granada / Terminar después del jefe
   T / M / P ........... Autoapuntado / Silenciar / Pausa
 
 EN EL CELULAR (PWA)
@@ -48,3 +50,7 @@ CONTENIDO
     (soldado, médica, francotirador, escopetera y el perro Max).
   - Experiencia y habilidades, 20 logros, estrellas por nivel y récords.
   - Música dinámica y menú de opciones (volumen, dificultad, vibración).
+  - Autos y motos, granadas de fuego/hielo/humo, drones y trajes.
+  - Cuervos infectados, zombis dorados y jefes con varios ataques.
+  - Eventos sorpresa, luces, rejas con palanca y trampas del mapa.
+  - Refugio, mascotas (gata y búho), bestiario y créditos.
