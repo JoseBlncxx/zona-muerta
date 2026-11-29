@@ -250,4 +250,4 @@ const BESTIARY = {
 };
 
 /* ---------- créditos ---------- */
-const CREATOR = 'Tu nombre aquí';
+const CREATOR = 'José Luis Blancas Pérez';
